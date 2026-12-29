@@ -103,7 +103,7 @@ func runNewComplaint(d db.ReadWrite) error {
 			log.Printf("error doing reverse geo lookup %s", err)
 		} else {
 			if len(geo.Features) >= 1 {
-				nearestAddress = geo.Features[0].PropertyMustString("label")
+				nearestAddress = geo.Features[0].Properties.MustString("label", "")
 				fmt.Printf("> Nearest Address: %s\n", nearestAddress)
 			}
 		}
